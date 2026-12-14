@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>6G SI workplan · RAN4 6GR WF</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4f46e5;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#1e1b4b,#312e81);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar .brand{font-weight:700;font-size:16px;white-space:nowrap}.topbar .brand a{color:#fff}.topbar .brand small{opacity:.75;font-weight:400;margin-left:8px;font-size:12px}
+.navswitch{display:flex;gap:6px}.navswitch a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:6px 12px;border-radius:6px;font-size:13px}.navswitch a.active{background:#fff;color:#312e81;font-weight:600}
+.navswitch a.backhome{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}.searchbox input{padding:6px 10px 6px 30px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;width:280px}.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.7}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:272px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:block;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{float:right;opacity:.6;font-size:11px;margin-top:2px}.sidebar .grp{margin-top:10px}
+.content{flex:1;padding:24px 32px 60px;min-width:0}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 6px;font-size:24px;color:#1e1b4b}.hero p{margin:0;color:#475569}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap;text-align:right}
+.hero .contact b{color:#1e1b4b}.hero .contact svg{vertical-align:-2px;margin-right:4px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.bd-ok{background:#00FF00;color:#0f172a}.bd-sub{background:#f1f5f9;color:#475569;font-weight:500;margin-left:6px}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:10px 16px;text-align:center}
+.stat .n{font-size:22px;font-weight:700;color:#4338ca}.stat .l{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+#statline{color:#475569;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:4px}.card .c{font-size:12px;color:#64748b}.card .c b{color:#4338ca;font-size:16px;margin-right:2px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:16px 0 6px}
+.ag{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #16a34a;border-radius:8px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.ag .meta{margin-bottom:6px}.ag .ititle{font-weight:600;color:#1e1b4b;font-size:14px;margin:2px 0 6px}
+.ag .path{font-size:11px;color:#94a3b8;margin-bottom:6px}
+mark.hit{background:#fde047;color:#1f2937;padding:0 2px;border-radius:3px;font-weight:600}
+.ag.item.hit{border-left-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 1px #fde68a}
+.card.hit{border-color:#fbbf24;background:#fffbeb}
+.ag .body{color:#1f2937;font-size:14px}.ag .body .ln{margin:3px 0;overflow-wrap:anywhere;padding-left:0}
+.ag .body .ln.lead{font-weight:600;color:#1e3a8a;margin-top:9px}
+.ag .body .ln.bul{padding-left:1.45em;text-indent:-1.45em}
+.ln .mk{display:inline-block;width:1.1em;margin-right:.35em;color:#6366f1;vertical-align:baseline;text-align:center;font-size:12px}
+.ln .mk1{color:#0ea5e9;font-size:13px}.ln .mk2{color:#64748b;font-size:15px}.ln .mk3{color:#94a3b8}
+.phase{display:inline-block;font-weight:700;color:#15803d;background:#dcfce7;border-radius:4px;padding:0 6px;font-size:12px;margin:4px 0 2px}
+.tblwrap{overflow-x:auto;margin:10px 0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px}
+table.doctable{border-collapse:collapse;width:100%;font-size:12.5px}table.doctable th,table.doctable td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left;vertical-align:top}
+table.doctable th{background:#eef2ff;color:#312e81;font-weight:600}table.doctable tr:nth-child(even) td{background:#f8fafc}
+.imgwrap{margin:12px 0;text-align:center}.imgwrap img{max-width:100%;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);background:#fff}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+#noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0}
+footer{color:#64748b;font-size:12px;text-align:center;padding:24px 0}
+@media(max-width:900px){.sidebar{display:none}.content{padding:16px}.topbar .brand small{display:none}.searchbox input{width:170px}.hero .contact{position:static;display:block;text-align:right;margin-bottom:8px;white-space:normal}}
+</style></head><body><div class="topbar"><div class="brand"><a href="index.html">📡 RAN4 · 6GR WF 协议进展</a><small>Feature Lead WF · #116bis–#121</small></div><div class="navswitch"><a href="index.html" class="backhome">← 回RAN4首页</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索条目 / 提案号 / 表格关键词…"></div></div><div class="layout"><aside class="sidebar"><h3>本章节会议</h3><a href="#mt_116bis">RAN4 #116bis<span class="count">7</span></a><div class="grp"><h3>全部章节</h3><a href="chapter_sys1.html" class="">6G system parameter (part I)<span class="count">170</span></a><a href="chapter_sys2.html" class="">6G system parameter (part II)<span class="count">148</span></a><a href="chapter_rf1.html" class="">6G general RF and UE RF (part I)<span class="count">89</span></a><a href="chapter_rf2.html" class="">6G general RF and UE RF (part II)<span class="count">67</span></a><a href="chapter_spec1.html" class="">6G spectrum (part I)<span class="count">72</span></a><a href="chapter_spec2.html" class="">6G spectrum (part II)<span class="count">21</span></a><a href="chapter_rrm1.html" class="">6G RRM (part I)<span class="count">100</span></a><a href="chapter_rrm2.html" class="">6G RRM (part II)<span class="count">26</span></a><a href="chapter_ai1.html" class="">6G AI (part I)<span class="count">95</span></a><a href="chapter_ai2.html" class="">6G AI (part II)<span class="count">29</span></a><a href="chapter_sharing.html" class="">6G spectrum sharing<span class="count">163</span></a><a href="chapter_opef.html" class="">6G operation efficiency<span class="count">163</span></a><a href="chapter_demod1.html" class="">WF on 6G_Demod_Part1<span class="count">225</span></a><a href="chapter_demod2.html" class="">6G_Demod_Part2<span class="count">152</span></a><a href="chapter_ota.html" class="">6G testability and OTA<span class="count">178</span></a><a href="chapter_bsrf.html" class="">6G BS RF and co-existence<span class="count">24</span></a><a href="chapter_demod.html" class="">6G Demod<span class="count">41</span></a><a href="chapter_sensing.html" class="">6G sensing<span class="count">6</span></a><a href="chapter_siplan.html" class="active">6G SI workplan<span class="count">7</span></a><a href="chapter_resp.html" class="">6G RRM test case responsibility (RAN4/RAN5)<span class="count">2</span></a></div></aside><main class="content"><div class="hero"><h1>6G SI workplan</h1><p>本章节覆盖 <b>1/8</b> 次会议、<b>1</b> 份已批准 WF 提案，共 <b>7</b> 条已同意内容，按会议时间顺序排列，可观察该议题的标准化推进脉络。</p><div class="legend"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-xxxxxxx 提案号</span><span class="badge bd-sub">章节</span><span class="badge bd-var">早期未拆分</span><span class="note">RAN4 WF 文档全文均为会议已同意内容；卡片内 <b>Proposals / Options</b> 为讨论选项记录，<b>Recommended WF / Agreement / Way Forward</b> 为结论，均出自已批准的 WF 文档。</span></div><div class="stats"><div class="stat"><div class="n">7</div><div class="l">条目</div></div><div class="stat"><div class="n">1</div><div class="l">会议</div></div><div class="stat"><div class="n">1</div><div class="l">WF 提案</div></div><div class="stat"><div class="n">0</div><div class="l">表格</div></div><div class="stat"><div class="n">0</div><div class="l">图片</div></div><span id="statline"></span></div></div><div id="noresult">没有匹配的内容。</div><div class="sec-block" id="mt_116bis"><h2 class="sec">RAN4 #116bis <span class="cnt">7 条</span></h2><h3 class="sub">R4-2514649 · WF on 6G SI workplan <span style="font-weight:400;color:#64748b;font-size:12px">(7 条 · 表 0 · 图 0)</span></h3><div class="ag item" data-search="source: at&amp;t (rapporteur) agenda: 8.2 3gpp tsg ran wg4 meeting #116bis r4-2514649 prague, czech, oct 13th – 17th, 2025 ran4 way forward on 6g study item r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">RAN4 Way Forward on 6G Study Item</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>Source: AT&amp;T (Rapporteur)</div><div class="ln bul"><span class="mk mk0">●</span>Agenda: 8.2</div><div class="ln bul"><span class="mk mk0">●</span>3GPP TSG RAN WG4 Meeting #116bis	R4-2514649</div><div class="ln bul"><span class="mk mk0">●</span>Prague, Czech, Oct 13th – 17th, 2025</div></div></div><div class="ag item" data-search="ran4 initiated its work on the 6g radio study item with a discussion of the draft 6g workplan [1] [1] is a joint ran1/2/3/4 contribution presented for information only. the material in [1] is derived from the ran4 6g topic planning presented by the ran4 chair in [2] the following issues were raised during the review of [1] misalignment of the time plan between ran1 and ran4 contribution planning for future meetings study topic omission introduction r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">Introduction</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>RAN4 initiated its work on the 6G Radio Study Item with a discussion of the draft 6G Workplan [1]</div><div class="ln bul"><span class="mk mk0">●</span>[1] is a joint RAN1/2/3/4 contribution presented for information only.</div><div class="ln bul"><span class="mk mk0">●</span>The material in [1] is derived from the RAN4 6G topic planning presented by the RAN4 chair in [2]</div><div class="ln lead">The following issues were raised during the review of [1]</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Misalignment of the time plan between RAN1 and RAN4</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Contribution planning for future meetings</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Study topic omission</div></div></div><div class="ag item" data-search="ran1 topics started at ran1#122 (august 2025) overview of 6gr air interface waveform frame structure channel coding modulation, joint channel coding and modulation energy efficiency ai/ml ran1 topics planned to start at ran1#124 (february 2026) initial access mimo physical layer control, data scheduling, and harq operation duplexing 6g spectrum utilization and aggregation ntn other physical layer signals, channel and procedures ran1 topic(s) planned to start at ran1#126bis (october 2026) sensing proposal 1: present a revised workplan at ran4#117 based on the agreements in ran4#116bis. ran1/ran4 time plan alignment r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">RAN1/RAN4 time plan alignment</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>RAN1 topics started at RAN1#122 (August 2025)</div><div class="ln bul"><span class="mk mk0">●</span>Overview of 6GR air interface</div><div class="ln bul"><span class="mk mk0">●</span>Waveform</div><div class="ln bul"><span class="mk mk0">●</span>Frame structure</div><div class="ln bul"><span class="mk mk0">●</span>Channel coding</div><div class="ln bul"><span class="mk mk0">●</span>Modulation, joint channel coding and modulation</div><div class="ln bul"><span class="mk mk0">●</span>Energy efficiency</div><div class="ln bul"><span class="mk mk0">●</span>AI/ML</div><div class="ln bul"><span class="mk mk0">●</span>RAN1 topics planned to start at RAN1#124 (February 2026)</div><div class="ln bul"><span class="mk mk0">●</span>Initial access</div><div class="ln bul"><span class="mk mk0">●</span>MIMO</div><div class="ln bul"><span class="mk mk0">●</span>Physical layer control, data scheduling, and HARQ operation</div><div class="ln bul"><span class="mk mk0">●</span>Duplexing</div><div class="ln bul"><span class="mk mk0">●</span>6G spectrum utilization and aggregation</div><div class="ln bul"><span class="mk mk0">●</span>NTN</div><div class="ln bul"><span class="mk mk0">●</span>Other physical layer signals, channel and procedures</div><div class="ln bul"><span class="mk mk0">●</span>RAN1 topic(s) planned to start at RAN1#126bis (October 2026)</div><div class="ln bul"><span class="mk mk0">●</span>Sensing</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 1: Present a revised workplan at RAN4#117 based on the agreements in RAN4#116bis.</div></div></div><div class="ag item" data-search="review of feature lead notes for 6gr si topics indicates that feature leaders establish way-forwards as a part of the discussion feature lead create wfs based on individual formats and organization wfs are very detail-oriented combination of individual wfs is not advised redundancy opportunities for introducing errors difficult to align format and organization between topics difficult to foresee progress beyond a certain number of meetings. propose to adjust workplan based on progress proposal 2contribution planning for future meetings to be managed by feature leads proposal 3: indicate (in the revised workplan to be presented at ran4#117) that the workplan for meetings beyond ran#112 is tbd contribution planning for future meetings r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">Contribution planning for future meetings</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>Review of feature lead notes for 6GR SI topics indicates that feature leaders establish way-forwards as a part of the discussion</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Feature lead create WFs based on individual formats and organization</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>WFs are very detail-oriented</div><div class="ln lead">Combination of individual WFs is not advised</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Redundancy</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Opportunities for introducing errors</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Difficult to align format and organization between topics</div><div class="ln bul"><span class="mk mk0">●</span>Difficult to foresee progress beyond a certain number of meetings.</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Propose to adjust workplan based on progress</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 2Contribution planning for future meetings to be managed by feature leads</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 3: Indicate (in the revised workplan to be presented at RAN4#117) that the workplan for meetings beyond RAN#112 is TBD</div></div></div><div class="ag item" data-search="bs energy efficiency energy efficiency is absent from the time-line chart at the beginning of [1], but is mentioned in the text descriptions for each meeting e.g., under bs rf and coexistence for ran4#116bis: begin discussions on improvements for bs efficiency specification. conclusion: bs efficiency topic is included overall ai/ml framework ran4 text only mentions use-cases 6gr si [3] indicates ran4 participation in lcm and framework study conclusion: add ai/ml framework as a study topic for ran4 proposal 4: add ai/ml framework as a study topic for ran4 in the revised workplan to be presented at ran4#117 study topic omission r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">Study topic omission</div><div class="body"><div class="ln lead">BS energy efficiency</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Energy efficiency is absent from the time-line chart at the beginning of [1], but is mentioned in the text descriptions for each meeting</div><div class="ln lead" style="margin-left:48px">E.g., under BS RF and coexistence for RAN4#116bis:</div><div class="ln bul" style="margin-left:72px"><span class="mk mk3">·</span>Begin discussions on improvements for BS efficiency specification.</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Conclusion: BS efficiency topic is included</div><div class="ln lead">Overall AI/ML Framework</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>RAN4 text only mentions use-cases</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>6GR SI [3] indicates RAN4 participation in LCM and framework study</div><div class="ln bul" style="margin-left:24px"><span class="mk mk1">–</span>Conclusion: Add AI/ML framework as a study topic for RAN4</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 4: Add AI/ML framework as a study topic for RAN4 in the revised workplan to be presented at RAN4#117</div></div></div><div class="ag item" data-search="proposal 1: present a revised workplan at ran4#117 based on the agreements in ran4#116bis. proposal 2: contribution planning for future meetings to be managed by feature leads proposal 3: indicate (in the revised workplan to be presented at ran4#117) that the workplan for meetings beyond ran#112 is tbd proposal 4: add ai/ml framework as a study topic for ran4 in the revised workplan to be presented at ran4#117 conclusion r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">Conclusion</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>Proposal 1: Present a revised workplan at RAN4#117 based on the agreements in RAN4#116bis.</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 2: Contribution planning for future meetings to be managed by feature leads</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 3: Indicate (in the revised workplan to be presented at RAN4#117) that the workplan for meetings beyond RAN#112 is TBD</div><div class="ln bul"><span class="mk mk0">●</span>Proposal 4: Add AI/ML framework as a study topic for RAN4 in the revised workplan to be presented at RAN4#117</div></div></div><div class="ag item" data-search="[1] r4-2514091, workplan for rel-20 study of 6gr, ntt docomo, china mobile, at&amp;t, vodafone, ran4#116bis, october 2025 [2] r4-2511652, plan on ran4 6g discussion and meeting arrangement in rel-20, ran4 chair, ran4#116, august 2025 [3] rp-251881, new sid: study on 6g radio, ran#108, june 2025 references r4-2514649 6g si workplan"><div class="meta"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-2514649</span><span class="badge bd-sub">6G SI workplan</span></div><div class="ititle">References</div><div class="body"><div class="ln bul"><span class="mk mk0">●</span>[1]	R4-2514091, Workplan for Rel-20 Study of 6GR, NTT DOCOMO, China Mobile, AT&amp;T, Vodafone, RAN4#116bis, October 2025</div><div class="ln bul"><span class="mk mk0">●</span>[2]	R4-2511652, Plan on RAN4 6G discussion and meeting arrangement in Rel-20, RAN4 Chair, RAN4#116, August 2025</div><div class="ln bul"><span class="mk mk0">●</span>[3]	RP-251881, New SID: Study on 6G Radio, RAN#108, June 2025</div></div></div></div><div class="nav-foot"><a href="chapter_sensing.html">← 6G sensing</a><a href="chapter_resp.html">6G RRM test case responsibility (RAN4/RAN5) →</a></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlight(q,items){
+  var terms=q.split(/\s+/).filter(Boolean).map(escRe);
+  if(!terms.length)return 0;
+  var test=new RegExp(terms.join('|'),'i');
+  var split=new RegExp('('+terms.join('|')+')','gi');
+  var n=0;
+  items.forEach(function(c){
+    if(c.style.display==='none')return;
+    c.classList.add('hit');
+    var nodes=[],tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,null,false);
+    while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(function(node){
+      var txt=node.nodeValue;
+      if(!txt||!test.test(txt))return;
+      var frag=document.createDocumentFragment(),last=0,m;
+      split.lastIndex=0;
+      while((m=split.exec(txt))!==null){
+        if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+        var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+        frag.appendChild(mk);n++;
+        last=m.index+m[0].length;
+        if(m[0].length===0)split.lastIndex++;
+      }
+      if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+      if(node.parentNode)node.parentNode.replaceChild(frag,node);
+    });
+  });
+  return n;
+}
+function doFilter(){
+  clearHits();
+  var q=(document.getElementById('sbox').value||'').trim().toLowerCase();
+  var items=document.querySelectorAll('.item, .card[data-search]'),shown=0;
+  items.forEach(function(c){var hit=!q||(c.dataset.search||'').indexOf(q)>=0;c.style.display=hit?'':'none';if(hit)shown++;});
+  document.querySelectorAll('.sec-block').forEach(function(b){
+    var vis=b.querySelectorAll('.item:not([style*="none"])');
+    b.style.display=(vis.length===0&&b.querySelectorAll('.item').length>0)?'none':'';
+  });
+  document.querySelectorAll('h3.sub').forEach(function(h){
+    var hd=h.nextElementSibling,any=false;
+    while(hd&&hd.tagName!=='H3'&&hd.tagName!=='H2'){if(hd.classList.contains('item')&&hd.style.display!=='none')any=true;hd=hd.nextElementSibling;}
+    h.style.display=(q&&!any)?'none':'';
+  });
+  var marks=q?highlight(q,items):0;
+  var st=document.getElementById('statline');
+  if(st)st.textContent=q?('显示 '+shown+' / '+items.length+' 条 · 高亮 '+marks+' 处'):'';
+  var nr=document.getElementById('noresult');if(nr)nr.style.display=(shown===0&&items.length>0)?'block':'none';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.card').forEach(function(c){c.dataset.search=(c.textContent||'').toLowerCase();});
+  var sb=document.getElementById('sbox');
+  if(sb){
+    sb.addEventListener('input',doFilter);
+    sb.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sb.value='';doFilter();}});
+  }
+});
+/* keep the app sharecode on every internal link when hosted */
+(function(){
+  var sc=new URLSearchParams(location.search).get('sharecode');
+  if(!sc)return;
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href');
+    if(!h||/^(https?:|mailto:|#|javascript:)/i.test(h)||h.indexOf('sharecode=')>=0)return;
+    var parts=h.split('#');
+    parts[0]+=(parts[0].indexOf('?')>=0?'&':'?')+'sharecode='+encodeURIComponent(sc);
+    a.setAttribute('href',parts.join('#'));
+  });
+})();
+</script></body></html>

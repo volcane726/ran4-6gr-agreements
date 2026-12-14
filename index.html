@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RAN4 6GR WF 协议进展 · 汇编</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",-apple-system,"Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.6}
+a{color:#4f46e5;text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(90deg,#1e1b4b,#312e81);color:#fff;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topbar .brand{font-weight:700;font-size:16px;white-space:nowrap}.topbar .brand a{color:#fff}.topbar .brand small{opacity:.75;font-weight:400;margin-left:8px;font-size:12px}
+.navswitch{display:flex;gap:6px}.navswitch a{background:rgba(255,255,255,.12);color:#e0e7ff;padding:6px 12px;border-radius:6px;font-size:13px}.navswitch a.active{background:#fff;color:#312e81;font-weight:600}
+.navswitch a.backhome{background:#fff;color:#312e81;font-weight:600}
+.searchbox{margin-left:auto;position:relative}.searchbox input{padding:6px 10px 6px 30px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:13px;width:280px}.searchbox input::placeholder{color:#c7d2fe}
+.searchbox svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.7}
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:272px;flex-shrink:0;background:#0f172a;color:#cbd5e1;padding:16px 0;position:sticky;top:52px;align-self:flex-start;height:calc(100vh - 52px);overflow-y:auto}
+.sidebar h3{margin:0 16px 8px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:700}
+.sidebar a{display:block;padding:7px 16px;color:#cbd5e1;font-size:13px;border-left:3px solid transparent;word-break:break-word}
+.sidebar a:hover{background:#1e293b;color:#fff;text-decoration:none}.sidebar a.active{background:#1e293b;color:#fff;border-left-color:#6366f1;font-weight:600}
+.sidebar .count{float:right;opacity:.6;font-size:11px;margin-top:2px}.sidebar .grp{margin-top:10px}
+.content{flex:1;padding:24px 32px 60px;min-width:0}
+.jumpbox{display:inline-block;background:#fff;border:1px solid #c7d2fe;border-left:4px solid #4f46e5;border-radius:10px;padding:10px 18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(79,70,229,.08)}
+.jumpbox a{display:inline-flex;align-items:center;gap:8px;color:#3730a3;font-weight:600;font-size:14px}
+.jumpbox a:hover{text-decoration:none;color:#4f46e5}
+.jumpbox .arw{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-size:14px}
+.hero{position:relative;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:24px 28px;margin-bottom:22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero h1{margin:0 0 6px;font-size:24px;color:#1e1b4b}.hero p{margin:0;color:#475569}
+.hero .contact{position:absolute;top:18px;right:24px;font-size:13px;color:#64748b;white-space:nowrap;text-align:right}
+.hero .contact b{color:#1e1b4b}.hero .contact svg{vertical-align:-2px;margin-right:4px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;display:inline-block}
+.bd-ok{background:#00FF00;color:#0f172a}.bd-sub{background:#f1f5f9;color:#475569;font-weight:500;margin-left:6px}
+.bd-tdoc{background:#e0e7ff;color:#3730a3;margin-left:6px}.bd-var{background:#fef3c7;color:#b45309;margin-left:6px}
+.legend .note{font-size:12px;color:#64748b;margin-left:4px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.stat{background:#eef2ff;border:1px solid #c7d2fe;border-radius:8px;padding:10px 16px;text-align:center}
+.stat .n{font-size:22px;font-weight:700;color:#4338ca}.stat .l{font-size:11px;color:#475569;text-transform:uppercase;letter-spacing:.05em}
+#statline{color:#475569;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.03);transition:.15s;display:block}
+.card:hover{box-shadow:0 4px 14px rgba(79,70,229,.12);border-color:#c7d2fe;transform:translateY(-1px);text-decoration:none}
+.card .t{font-weight:600;color:#1e1b4b;margin-bottom:4px}.card .c{font-size:12px;color:#64748b}.card .c b{color:#4338ca;font-size:16px;margin-right:2px}
+h2.sec{font-size:18px;color:#1e1b4b;margin:26px 0 4px;padding-bottom:6px;border-bottom:2px solid #e0e7ff;display:flex;align-items:baseline;gap:10px;scroll-margin-top:70px}
+h2.sec .cnt{font-size:12px;color:#6366f1;font-weight:600;background:#eef2ff;padding:2px 8px;border-radius:10px}
+h3.sub{font-size:14px;color:#334155;margin:16px 0 6px}
+.ag{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #16a34a;border-radius:8px;padding:12px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
+.ag .meta{margin-bottom:6px}.ag .ititle{font-weight:600;color:#1e1b4b;font-size:14px;margin:2px 0 6px}
+.ag .path{font-size:11px;color:#94a3b8;margin-bottom:6px}
+mark.hit{background:#fde047;color:#1f2937;padding:0 2px;border-radius:3px;font-weight:600}
+.ag.item.hit{border-left-color:#f59e0b;background:#fffbeb;box-shadow:0 0 0 1px #fde68a}
+.card.hit{border-color:#fbbf24;background:#fffbeb}
+.ag .body{color:#1f2937;font-size:14px}.ag .body .ln{margin:3px 0;overflow-wrap:anywhere;padding-left:0}
+.ag .body .ln.lead{font-weight:600;color:#1e3a8a;margin-top:9px}
+.ag .body .ln.bul{padding-left:1.45em;text-indent:-1.45em}
+.ln .mk{display:inline-block;width:1.1em;margin-right:.35em;color:#6366f1;vertical-align:baseline;text-align:center;font-size:12px}
+.ln .mk1{color:#0ea5e9;font-size:13px}.ln .mk2{color:#64748b;font-size:15px}.ln .mk3{color:#94a3b8}
+.phase{display:inline-block;font-weight:700;color:#15803d;background:#dcfce7;border-radius:4px;padding:0 6px;font-size:12px;margin:4px 0 2px}
+.tblwrap{overflow-x:auto;margin:10px 0;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px}
+table.doctable{border-collapse:collapse;width:100%;font-size:12.5px}table.doctable th,table.doctable td{border:1px solid #cbd5e1;padding:5px 8px;text-align:left;vertical-align:top}
+table.doctable th{background:#eef2ff;color:#312e81;font-weight:600}table.doctable tr:nth-child(even) td{background:#f8fafc}
+.imgwrap{margin:12px 0;text-align:center}.imgwrap img{max-width:100%;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);background:#fff}
+.nav-foot{display:flex;justify-content:space-between;gap:12px;margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.nav-foot a{background:#fff;border:1px solid #c7d2fe;color:#4338ca;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600}.nav-foot a:hover{background:#eef2ff;text-decoration:none}
+#noresult{display:none;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:10px 14px;border-radius:8px;margin:12px 0}
+footer{color:#64748b;font-size:12px;text-align:center;padding:24px 0}
+@media(max-width:900px){.sidebar{display:none}.content{padding:16px}.topbar .brand small{display:none}.searchbox input{width:170px}.hero .contact{position:static;display:block;text-align:right;margin-bottom:8px;white-space:normal}}
+</style></head><body><div class="topbar"><div class="brand"><a href="index.html">📡 RAN4 · 6GR WF 协议进展</a><small>Feature Lead WF · #116bis–#121</small></div><div class="navswitch"><a href="index.html" class="backhome">← 回RAN4首页</a></div><div class="searchbox"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="sbox" type="text" placeholder="搜索条目 / 提案号 / 表格关键词…"></div></div><div class="layout"><main class="content"><div class="jumpbox"><a href="https://volcane726.github.io/ran1-6gr-agreements/" target="_blank" rel="noopener"><span class="arw">↗</span>跳转到 RAN1 总结</a></div><div class="hero"><div class="contact"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>问题和建议请联系 <b>huangcan</b></div><h1>RAN4 6GR · WF 协议进展汇编</h1><p>整理 RAN4 #116bis–#121（8 次 6G RAN4 会议）中各次 session report <i>Feature lead topic summary</i> 章节内带绿色 <b>Approved</b> 的 <b>108 份 WF（Way Forward）提案</b>全文。RAN4 WF 文档中的<b>所有内容均为已同意内容</b>，因此不做条目级别筛选，完整保留原文条目、表格与图片。可按<b>会议</b>或<b>章节</b>两条线索浏览。</p><div class="legend"><span class="badge bd-ok">已同意 · WF</span><span class="badge bd-tdoc">R4-xxxxxxx 提案号</span><span class="badge bd-sub">章节</span><span class="badge bd-var">早期未拆分</span><span class="note">RAN4 WF 文档全文均为会议已同意内容；卡片内 <b>Proposals / Options</b> 为讨论选项记录，<b>Recommended WF / Agreement / Way Forward</b> 为结论，均出自已批准的 WF 文档。</span></div><div class="stats"><div class="stat"><div class="n">8</div><div class="l">会议</div></div><div class="stat"><div class="n">20</div><div class="l">章节</div></div><div class="stat"><div class="n">1778</div><div class="l">条目</div></div><div class="stat"><div class="n">108</div><div class="l">WF 提案</div></div><div class="stat"><div class="n">309</div><div class="l">表格</div></div><div class="stat"><div class="n">53</div><div class="l">图片</div></div><span id="statline"></span></div></div><div id="noresult">没有匹配的内容。</div><h2 class="sec" id="by-meeting">按会议浏览 <span class="cnt">8 次会议</span></h2><div class="grid"><a class="card" href="meeting_116bis.html"><div class="t">RAN4 #116bis</div><div class="c"><b>203</b> 条 · 13 份 WF · 表 22 · 图 0</div></a><a class="card" href="meeting_117.html"><div class="t">RAN4 #117</div><div class="c"><b>145</b> 条 · 10 份 WF · 表 14 · 图 7</div></a><a class="card" href="meeting_118.html"><div class="t">RAN4 #118</div><div class="c"><b>121</b> 条 · 14 份 WF · 表 28 · 图 2</div></a><a class="card" href="meeting_118bis.html"><div class="t">RAN4 #118bis</div><div class="c"><b>167</b> 条 · 11 份 WF · 表 15 · 图 1</div></a><a class="card" href="meeting_119.html"><div class="t">RAN4 #119</div><div class="c"><b>239</b> 条 · 15 份 WF · 表 37 · 图 8</div></a><a class="card" href="meeting_120.html"><div class="t">RAN4 #120</div><div class="c"><b>309</b> 条 · 15 份 WF · 表 63 · 图 9</div></a><a class="card" href="meeting_120bis.html"><div class="t">RAN4 #120bis</div><div class="c"><b>299</b> 条 · 15 份 WF · 表 71 · 图 15</div></a><a class="card" href="meeting_121.html"><div class="t">RAN4 #121</div><div class="c"><b>295</b> 条 · 15 份 WF · 表 59 · 图 11</div></a></div><h2 class="sec" id="by-chapter" style="margin-top:34px">按章节浏览 <span class="cnt">20 个章节</span></h2><div class="grid"><a class="card" href="chapter_sys1.html"><div class="t">6G system parameter (part I)</div><div class="c"><b>170</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_sys2.html"><div class="t">6G system parameter (part II)</div><div class="c"><b>148</b> 条 · 覆盖 6/8 次会</div></a><a class="card" href="chapter_rf1.html"><div class="t">6G general RF and UE RF (part I)</div><div class="c"><b>89</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_rf2.html"><div class="t">6G general RF and UE RF (part II)</div><div class="c"><b>67</b> 条 · 覆盖 4/8 次会</div></a><a class="card" href="chapter_spec1.html"><div class="t">6G spectrum (part I)</div><div class="c"><b>72</b> 条 · 覆盖 7/8 次会</div></a><a class="card" href="chapter_spec2.html"><div class="t">6G spectrum (part II)</div><div class="c"><b>21</b> 条 · 覆盖 6/8 次会</div></a><a class="card" href="chapter_rrm1.html"><div class="t">6G RRM (part I)</div><div class="c"><b>100</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_rrm2.html"><div class="t">6G RRM (part II)</div><div class="c"><b>26</b> 条 · 覆盖 4/8 次会</div></a><a class="card" href="chapter_ai1.html"><div class="t">6G AI (part I)</div><div class="c"><b>95</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_ai2.html"><div class="t">6G AI (part II)</div><div class="c"><b>29</b> 条 · 覆盖 4/8 次会</div></a><a class="card" href="chapter_sharing.html"><div class="t">6G spectrum sharing</div><div class="c"><b>163</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_opef.html"><div class="t">6G operation efficiency</div><div class="c"><b>163</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_demod1.html"><div class="t">WF on 6G_Demod_Part1</div><div class="c"><b>225</b> 条 · 覆盖 5/8 次会</div></a><a class="card" href="chapter_demod2.html"><div class="t">6G_Demod_Part2</div><div class="c"><b>152</b> 条 · 覆盖 5/8 次会</div></a><a class="card" href="chapter_ota.html"><div class="t">6G testability and OTA</div><div class="c"><b>178</b> 条 · 覆盖 8/8 次会</div></a><a class="card" href="chapter_bsrf.html"><div class="t">6G BS RF and co-existence</div><div class="c"><b>24</b> 条 · 覆盖 3/8 次会</div></a><a class="card" href="chapter_demod.html"><div class="t">6G Demod</div><div class="c"><b>41</b> 条 · 覆盖 3/8 次会</div></a><a class="card" href="chapter_sensing.html"><div class="t">6G sensing</div><div class="c"><b>6</b> 条 · 覆盖 2/8 次会</div></a><a class="card" href="chapter_siplan.html"><div class="t">6G SI workplan</div><div class="c"><b>7</b> 条 · 覆盖 1/8 次会</div></a><a class="card" href="chapter_resp.html"><div class="t">6G RRM test case responsibility (RAN4/RAN5)</div><div class="c"><b>2</b> 条 · 覆盖 1/8 次会</div></a></div></main></div><script>
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function clearHits(){
+  document.querySelectorAll('mark.hit').forEach(function(m){
+    var p=m.parentNode;if(p){p.replaceChild(document.createTextNode(m.textContent),m);p.normalize();}
+  });
+  document.querySelectorAll('.hit').forEach(function(c){c.classList.remove('hit');});
+}
+function highlight(q,items){
+  var terms=q.split(/\s+/).filter(Boolean).map(escRe);
+  if(!terms.length)return 0;
+  var test=new RegExp(terms.join('|'),'i');
+  var split=new RegExp('('+terms.join('|')+')','gi');
+  var n=0;
+  items.forEach(function(c){
+    if(c.style.display==='none')return;
+    c.classList.add('hit');
+    var nodes=[],tw=document.createTreeWalker(c,NodeFilter.SHOW_TEXT,null,false);
+    while(tw.nextNode())nodes.push(tw.currentNode);
+    nodes.forEach(function(node){
+      var txt=node.nodeValue;
+      if(!txt||!test.test(txt))return;
+      var frag=document.createDocumentFragment(),last=0,m;
+      split.lastIndex=0;
+      while((m=split.exec(txt))!==null){
+        if(m.index>last)frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+        var mk=document.createElement('mark');mk.className='hit';mk.textContent=m[0];
+        frag.appendChild(mk);n++;
+        last=m.index+m[0].length;
+        if(m[0].length===0)split.lastIndex++;
+      }
+      if(last<txt.length)frag.appendChild(document.createTextNode(txt.slice(last)));
+      if(node.parentNode)node.parentNode.replaceChild(frag,node);
+    });
+  });
+  return n;
+}
+function doFilter(){
+  clearHits();
+  var q=(document.getElementById('sbox').value||'').trim().toLowerCase();
+  var items=document.querySelectorAll('.item, .card[data-search]'),shown=0;
+  items.forEach(function(c){var hit=!q||(c.dataset.search||'').indexOf(q)>=0;c.style.display=hit?'':'none';if(hit)shown++;});
+  document.querySelectorAll('.sec-block').forEach(function(b){
+    var vis=b.querySelectorAll('.item:not([style*="none"])');
+    b.style.display=(vis.length===0&&b.querySelectorAll('.item').length>0)?'none':'';
+  });
+  document.querySelectorAll('h3.sub').forEach(function(h){
+    var hd=h.nextElementSibling,any=false;
+    while(hd&&hd.tagName!=='H3'&&hd.tagName!=='H2'){if(hd.classList.contains('item')&&hd.style.display!=='none')any=true;hd=hd.nextElementSibling;}
+    h.style.display=(q&&!any)?'none':'';
+  });
+  var marks=q?highlight(q,items):0;
+  var st=document.getElementById('statline');
+  if(st)st.textContent=q?('显示 '+shown+' / '+items.length+' 条 · 高亮 '+marks+' 处'):'';
+  var nr=document.getElementById('noresult');if(nr)nr.style.display=(shown===0&&items.length>0)?'block':'none';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.card').forEach(function(c){c.dataset.search=(c.textContent||'').toLowerCase();});
+  var sb=document.getElementById('sbox');
+  if(sb){
+    sb.addEventListener('input',doFilter);
+    sb.addEventListener('keydown',function(ev){if(ev.key==='Escape'){sb.value='';doFilter();}});
+  }
+});
+/* keep the app sharecode on every internal link when hosted */
+(function(){
+  var sc=new URLSearchParams(location.search).get('sharecode');
+  if(!sc)return;
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href');
+    if(!h||/^(https?:|mailto:|#|javascript:)/i.test(h)||h.indexOf('sharecode=')>=0)return;
+    var parts=h.split('#');
+    parts[0]+=(parts[0].indexOf('?')>=0?'&':'?')+'sharecode='+encodeURIComponent(sc);
+    a.setAttribute('href',parts.join('#'));
+  });
+})();
+</script></body></html>
